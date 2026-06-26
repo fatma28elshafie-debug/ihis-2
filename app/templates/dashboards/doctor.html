@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor Dashboard</title>
+</head>
+
+<body>
+
+<h1>👨‍⚕️ Doctor Dashboard</h1>
+
+<!-- 📊 STATS -->
+<h2>📊 Dashboard Stats</h2>
+
+<ul>
+    <li>Total Appointments: {{ total }}</li>
+    <li>Scheduled: {{ scheduled }}</li>
+    <li>Completed: {{ completed }}</li>
+    <li>Patients: {{ patients_count }}</li>
+</ul>
+
+<hr>
+
+<!-- 📅 APPOINTMENTS -->
+<h2>📅 Your Appointments</h2>
+
+{% if appointments %}
+    {% for a in appointments %}
+        <div>
+            <p><b>Patient ID:</b> {{ a.patient_id }}</p>
+            <p><b>Date:</b> {{ a.date }}</p>
+            <p><b>Status:</b> {{ a.status }}</p>
+
+            {% if a.status == "scheduled" %}
+                <form method="POST" action="/patients/{{ a.patient_id }}/add_record">
+
+                    <input type="hidden" name="appointment_id" value="{{ a.id }}">
+
+                    <input type="text" name="diagnosis" placeholder="Diagnosis" required>
+                    <input type="text" name="prescription" placeholder="Prescription">
+
+                    <button type="submit">Add Record</button>
+                </form>
+            {% else %}
+                <p>✔ Completed</p>
+            {% endif %}
+
+            <hr>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No appointments yet</p>
+{% endif %}
+
+</body>
+</html>

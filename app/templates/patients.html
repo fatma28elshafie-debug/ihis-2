@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patients</title>
+</head>
+<body>
+
+<h1>Patients</h1>
+
+{% if patients %}
+<ul>
+    {% for patient in patients %}
+    <li>
+        {{ patient.name }}
+        -
+        <a href="/patients/{{ patient.id }}/history">
+            View History
+        </a>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>No patients found.</p>
+{% endif %}
+
+</body>
+</html>
